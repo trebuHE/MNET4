@@ -32,3 +32,15 @@ title('Newton convergence', 'Color', 'black');
 grid on;
 
 %exportgraphics(fig, 'convergence.png', 'Resolution', 600);
+
+% remove last element - error of reference point is 0 which breaks log
+errors_fit = errors(errors > 0);
+K = length(errors_fit) - 1;
+
+A = [log(errors_fit(1:K)'), ones(K, 1)];
+B = log(errors_fit(2:K+1)');
+
+coeffs = A \ B;
+alpha = coeffs(1);
+
+fprintf('Estimated convergence rate alpha = %.4f\n', alpha);
